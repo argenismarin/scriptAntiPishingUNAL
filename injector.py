@@ -57,6 +57,8 @@ def inject_data(driver, username, password):
     try:
         # Navegar a la página (recarga para cada usuario)
         driver.get(TARGET_URL)
+        # Esperar a que cargue y parezca humano
+        time.sleep(random.uniform(2.0, 4.0))
         
         # Esperar a que los elementos estén presentes
         wait = WebDriverWait(driver, 10)
@@ -76,7 +78,7 @@ def inject_data(driver, username, password):
         password_field.send_keys(Keys.RETURN)
         
         # Esperar un poco para asegurar que el envío ocurra antes de la siguiente iteración
-        time.sleep(random.uniform(0.1, 0.5)) 
+        time.sleep(random.uniform(3.0, 7.0)) 
         
     except Exception as e:
         print(f"Error inyectando datos para {username}: {e}")
